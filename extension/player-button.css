@@ -1,0 +1,182 @@
+.spt-root {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+  align-self: stretch;
+}
+.ytp-right-controls > .spt-root {
+  display: inline-flex;
+  vertical-align: top;
+}
+.spt-root button,
+.spt-menu button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.spt-root button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.spt-root .spt-toggle {
+  padding: 0 2px 0 10px;
+}
+.spt-root .spt-caret {
+  padding: 0 4px 0 0;
+}
+.spt-caret svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  transition: transform 0.15s;
+}
+.spt-caret[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* Same shape as YouTube's own autoplay switch. */
+.spt-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 7px 0 25px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font: 700 11px/22px 'YouTube Noto', Roboto, Arial, sans-serif;
+  text-shadow: none;
+  transition: background-color 0.1s, padding 0.1s;
+}
+.spt-label {
+  flex: 1;
+  text-align: center;
+}
+.spt-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.1s, background-color 0.1s;
+}
+.spt-toggle[aria-checked='true'] .spt-track {
+  padding: 0 25px 0 7px;
+  background: #fff;
+  color: #0f0f0f;
+}
+.spt-toggle[aria-checked='true'] .spt-knob {
+  left: calc(100% - 20px);
+  background: #0f0f0f;
+}
+.spt-root button:focus-visible,
+.spt-menu button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.spt-root button[data-tip]:hover::after,
+.spt-root button[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font: 500 12px/18px 'YouTube Noto', Roboto, Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.spt-root:has([aria-expanded='true']) button::after {
+  display: none;
+}
+
+.spt-menu {
+  position: absolute;
+  z-index: 2300;
+  width: 188px;
+  box-sizing: border-box;
+  padding: 8px 0;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(15, 15, 15, 0.88);
+  color: #fff;
+  font: 500 13px/20px 'YouTube Noto', Roboto, Arial, sans-serif;
+  text-align: left;
+  text-shadow: none;
+}
+.spt-menu[hidden] {
+  display: none;
+}
+/* Keep the control bar up while the menu is open, as YouTube does for its own. */
+.html5-video-player:has(> .spt-menu:not([hidden])) {
+  cursor: auto;
+}
+.html5-video-player:has(> .spt-menu:not([hidden])) .ytp-chrome-bottom {
+  opacity: 1 !important;
+}
+.spt-title {
+  padding: 4px 16px 8px;
+  color: #aaa;
+  font-size: 12px;
+}
+.spt-menu .spt-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 34px;
+  padding: 0 16px;
+}
+.spt-menu .spt-item:hover,
+.spt-menu .spt-step:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.spt-item svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+  visibility: hidden;
+}
+.spt-item[aria-checked='true'] svg {
+  visibility: visible;
+}
+.spt-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 8px 10px 4px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.spt-row-label {
+  flex: 1;
+}
+.spt-now {
+  min-width: 42px;
+  text-align: center;
+}
+.spt-menu .spt-step {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spt-track, .spt-knob, .spt-caret svg {
+    transition: none;
+  }
+}

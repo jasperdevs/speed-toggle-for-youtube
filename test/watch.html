@@ -1,0 +1,33 @@
+<!doctype html>
+<title>Player fixture</title>
+<input id="search" />
+<div id="movie_player" class="html5-video-player" style="position: relative; width: 800px; height: 450px; background: #333">
+  <video src="/clip.webm" muted autoplay loop style="width: 100%; height: 100%"></video>
+  <div class="ytp-right-controls" style="position: absolute; right: 12px; bottom: 8px; display: flex; height: 40px">
+    <div class="ytp-right-controls-left" style="display: flex">
+      <button class="ytp-button ytp-autonav-toggle">Autoplay</button>
+    </div>
+  </div>
+</div>
+<script>
+  const player = document.querySelector('#movie_player');
+  const video = player.querySelector('video');
+  // Like YouTube, the API only accepts rates up to 2.
+  player.setPlaybackRate = (rate) => {
+    if (rate <= 2) video.playbackRate = rate;
+  };
+  const load = (name) => {
+    video.src = `/clip.webm?${name}`;
+    return new Promise((done) => video.addEventListener('playing', () => setTimeout(done, 50), { once: true }));
+  };
+  const playNext = async (id, { ad = false } = {}) => {
+    history.pushState({}, '', `/watch?v=${id}`);
+    if (ad) {
+      player.classList.add('ad-showing');
+      await load('ad');
+      window.rateDuringAd = video.playbackRate;
+      player.classList.remove('ad-showing');
+    }
+    await load(id);
+  };
+</script>

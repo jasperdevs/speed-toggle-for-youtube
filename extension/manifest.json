@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Speed Toggle for YouTube",
+  "short_name": "Speed Toggle",
+  "version": "1.0.0",
+  "description": "Press ` to switch any YouTube video to 2x and back. Adds a speed toggle to the player, with shortcuts you can change.",
+  "minimum_chrome_version": "123",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Speed Toggle",
+    "default_popup": "settings.html"
+  },
+  "options_ui": { "page": "settings.html#page", "open_in_tab": true },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["*://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*"],
+      "js": ["page.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*"],
+      "js": ["shared.js", "speed.js", "player-button.js"],
+      "css": ["player-button.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

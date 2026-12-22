@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Speed Toggle settings</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="settings.css" />
+    <script src="shared.js" defer></script>
+    <script src="settings.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" alt="" width="28" height="28" />
+      <h1>Speed Toggle</h1>
+    </header>
+    <main>
+      <section>
+        <h2 id="target-title">Toggle speed</h2>
+        <div class="chips" id="target" role="radiogroup" aria-labelledby="target-title"></div>
+        <label class="row">
+          <span>Custom speed</span>
+          <input type="number" id="custom" min="0.25" max="4" step="0.05" inputmode="decimal" />
+        </label>
+      </section>
+
+      <section>
+        <h2>Shortcuts</h2>
+        <div class="row"><span>Toggle speed</span><button class="key" data-key="toggleKey"></button></div>
+        <div class="row"><span>Faster</span><button class="key" data-key="fasterKey"></button></div>
+        <div class="row"><span>Slower</span><button class="key" data-key="slowerKey"></button></div>
+        <div class="row"><span>Back to 1x</span><button class="key" data-key="resetKey"></button></div>
+        <p id="key-note" role="status">Click a shortcut to change it.</p>
+        <h3 id="step-title">Faster and slower change speed by</h3>
+        <div class="chips" id="step" role="radiogroup" aria-labelledby="step-title"></div>
+      </section>
+
+      <section>
+        <h2>Player</h2>
+        <label class="row"><span>Show toggle in the YouTube player</span><input type="checkbox" role="switch" data-setting="showButton" /></label>
+        <label class="row"><span>Show speed on the video when it changes</span><input type="checkbox" role="switch" data-setting="showOverlay" /></label>
+        <label class="row"><span>Keep speed for the next video</span><input type="checkbox" role="switch" data-setting="keepSpeed" /></label>
+        <label class="row">
+          <span>Use shortcuts on other sites<small>Chrome will ask for permission. Reload open tabs after.</small></span>
+          <input type="checkbox" role="switch" id="other-sites" />
+        </label>
+      </section>
+
+      <button id="defaults">Reset to defaults</button>
+    </main>
+  </body>
+</html>
