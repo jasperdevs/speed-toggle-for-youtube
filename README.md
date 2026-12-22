@@ -37,7 +37,7 @@ It works in Chrome 123 or later and in other Chromium browsers, such as Helium, 
 
 ## Privacy
 
-It collects nothing and makes no network requests. Your settings are kept in Chrome's own sync storage.
+It collects nothing and makes no network requests. Your settings are kept in Chrome's own sync storage. Read the full [privacy policy](https://jasperdevs.github.io/speed-toggle-for-youtube/privacy.html).
 
 ## Development
 

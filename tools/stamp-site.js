@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const docs = new URL('../docs/', import.meta.url);
 
+export const PAGES = ['index.html', 'privacy.html'];
+
 export const stamp = (html) =>
   html.replace(/(href|src)="([\w-]+\.(?:css|js|svg|png|jpg))(?:\?v=\w+)?"/g, (_, attribute, file) => {
     const hash = createHash('sha256').update(readFileSync(new URL(file, docs))).digest('hex').slice(0, 8);
@@ -13,6 +15,8 @@ export const stamp = (html) =>
   });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const page = new URL('index.html', docs);
-  writeFileSync(page, stamp(readFileSync(page, 'utf8')));
+  for (const name of PAGES) {
+    const page = new URL(name, docs);
+    writeFileSync(page, stamp(readFileSync(page, 'utf8')));
+  }
 }

@@ -47,7 +47,7 @@ Not affiliated with YouTube or Google. Screenshots show Big Buck Bunny, © Blend
 
 - Homepage: https://jasperdevs.github.io/speed-toggle-for-youtube/
 - Support: https://github.com/jasperdevs/speed-toggle-for-youtube/issues
-- Privacy policy: https://github.com/jasperdevs/speed-toggle-for-youtube#privacy
+- Privacy policy: https://jasperdevs.github.io/speed-toggle-for-youtube/privacy.html
 
 ## Images
 
