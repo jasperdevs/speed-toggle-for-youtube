@@ -17,18 +17,29 @@
   </head>
   <body>
     <header class="masthead">
-      <a class="logo" href="./"><img src="icon.svg" alt="" width="28" height="28" />Speed Toggle</a>
-      <form class="search" role="search">
-        <input type="search" id="search" placeholder="Search features" aria-label="Search features" autocomplete="off" />
-        <button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M16.3 15.2 21 19.900 19.900 21l-4.700-4.700a7.500 7.500 0 1 1 1.100-1.100zM10.500 16.500a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg></button>
-      </form>
-      <a class="outline" href="https://github.com/jasperdevs/speed-toggle-for-youtube">GitHub</a>
+      <a class="logo" href="#top"><img src="icon.svg" alt="" width="28" height="28" />Speed Toggle</a>
+      <nav aria-label="Page">
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#settings">Settings</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <div class="masthead-end">
+        <a class="outline" href="https://github.com/jasperdevs/speed-toggle-for-youtube">GitHub</a>
+        <a class="solid" href="#install">Install</a>
+      </div>
     </header>
 
-    <main class="watch" id="watch">
+    <main id="top">
+      <section class="hero">
+        <h1>YouTube at 2x, with one key.</h1>
+        <p class="lead">Press <kbd>`</kbd> to speed a video up. Press it again to go back. Speed Toggle also puts a switch right in the YouTube player.</p>
+        <div class="buttons"><a class="solid big" href="#install">Install for free</a><a class="chip big" href="https://github.com/jasperdevs/speed-toggle-for-youtube">View on GitHub</a></div>
+      </section>
+
+      <section class="demo" aria-label="Try it">
       <div class="player" id="player" tabindex="0" role="region" aria-label="Demo player">
         <canvas id="canvas" aria-hidden="true"></canvas>
-        <img id="poster" src="settings.png" alt="The settings popup in dark and light themes" hidden />
         <div class="readout" id="readout" role="status"></div>
         <div class="controls">
           <input class="progress" id="progress" type="range" min="0" max="180" step="0.1" value="0" aria-label="Seek" />
@@ -38,7 +49,6 @@
             <div class="pill right">
               <button class="toggle" id="toggle" role="switch" aria-checked="false"><span class="track"><span class="knob"></span><span id="label">2x</span></span></button>
               <button class="caret" id="caret" aria-label="Choose toggle speed" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M7 14.500l5-5 5 5z"/></svg></button>
-              <button class="ctl theater-button" id="theater" aria-label="Theater mode"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7z"/></svg></button>
               <button class="ctl" id="fullscreen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
             </div>
           </div>
@@ -49,35 +59,111 @@
           <div class="now"><span>Now</span><button id="slower" aria-label="Slower">−</button><b id="now">1x</b><button id="faster" aria-label="Faster">+</button></div>
         </div>
       </div>
-
-      <div class="primary">
-        <h1 id="title"></h1>
-        <div class="owner">
-          <img src="icon.svg" alt="" width="40" height="40" />
-          <div class="who"><strong>Speed Toggle for YouTube</strong><span>Free Chrome extension</span></div>
-          <a class="solid" href="#install">Install</a>
-          <div class="actions">
-            <a class="chip" href="https://github.com/jasperdevs/speed-toggle-for-youtube"><svg viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.300 5.900.900-4.300 4.100 1 5.800L12 16.900l-5.200 2.700 1-5.800-4.300-4.100 5.900-.900z" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg>Star</a>
-            <button class="chip" id="share"><svg viewBox="0 0 24 24"><path d="M14 5.400 20.600 12 14 18.600V15h-1c-3.900 0-6.800 1.100-9.100 3.400C5.200 13.100 8.600 10 13.100 9.300L14 9.200zM13 3v5.300C6.500 9.300 2.700 13.900 1.700 21c2.700-3.500 6.200-5 11.300-5v5l9-9z"/></svg><span>Share</span></button>
+        <div class="under">
+          <div class="keys" aria-label="Try the shortcuts">
+            <button class="try" data-act="toggle"><kbd>`</kbd><span>2x on or off</span></button>
+            <button class="try" data-act="slower"><kbd>[</kbd><span>Slower</span></button>
+            <button class="try" data-act="faster"><kbd>]</kbd><span>Faster</span></button>
+            <button class="try" data-act="reset"><kbd>&#92;</kbd><span>Back to 1x</span></button>
           </div>
+          <div class="chips" id="scenes" role="group" aria-label="Demo scene"></div>
         </div>
-        <section class="description" id="description" aria-live="polite"></section>
+      </section>
 
-        <section class="comments">
-          <h2>Questions</h2>
-          <article><span class="avatar" style="background:#065fd4">A</span><div><h3>Does it speed up ads?</h3><p>No. Ads play as normal, and your speed comes back when the video starts.</p></div></article>
-          <article><span class="avatar" style="background:#107516">S</span><div><h3>Does it work in Shorts?</h3><p>The shortcuts do, in Shorts and in embedded videos. The toggle button shows only in the main YouTube player.</p></div></article>
-          <article><span class="avatar" style="background:#8f3fb5">O</span><div><h3>What if I use another speed extension?</h3><p>The toggle follows any speed change and doesn't undo it. If both use the same key, change one of them.</p></div></article>
-          <article><span class="avatar" style="background:#b3401f">P</span><div><h3>What does it collect?</h3><p>Nothing. It makes no network requests, and your settings stay in your browser's own storage.</p></div></article>
-        </section>
-      </div>
+      <section class="split" id="features">
+        <div>
+          <h2>A switch where you need it</h2>
+          <p>The toggle sits next to autoplay and looks like it belongs there. Click it to go fast, and click again to go back to the speed you were on.</p>
+          <p>The arrow beside it changes what the toggle does. Pick from 1.25x to 3x, or nudge the speed playing now.</p>
+        </div>
+        <img src="menu.jpg" alt="The toggle in the YouTube player with its speed menu open" width="750" height="710" loading="lazy" />
+      </section>
 
-      <aside class="related" aria-label="Features">
-        <div class="chips" id="chips"></div>
-        <div id="list"></div>
-        <p id="empty" hidden>No features match that search.</p>
-      </aside>
+      <section>
+        <h2>Small things it gets right</h2>
+        <div class="grid">
+          <article data-scene="sunset" data-pill="2x again">
+            <h3>Keeps your speed</h3>
+            <p>The next video starts at the speed you were on. Prefer a fresh start? Turn it off and each one begins at 1x.</p>
+          </article>
+          <article data-scene="meadow" data-pill="1.5x">
+            <h3>Shows every change</h3>
+            <p>The new speed appears on the video for a moment, then gets out of the way.</p>
+          </article>
+          <article data-scene="night" data-pill="1x">
+            <h3>Leaves ads alone</h3>
+            <p>Ads play as normal. Your speed comes back when the video does.</p>
+          </article>
+          <article data-scene="snow" data-pill="Shorts">
+            <h3>Works past the main player</h3>
+            <p>Use the same keys in Shorts, fullscreen and embedded YouTube videos.</p>
+          </article>
+          <article data-scene="desert" data-pill="Any site">
+            <h3>Goes to other sites too</h3>
+            <p>Turn it on in settings to use your keys on other video sites. Chrome asks for permission first.</p>
+          </article>
+          <article data-scene="sunset" data-pill="1.7x">
+            <h3>Gets along with others</h3>
+            <p>If YouTube or another extension changes the speed, the toggle follows it and doesn’t fight back.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="shortcuts">
+        <h2>Four keys, all yours to change</h2>
+        <p class="lead">They stay quiet while you type in search or comments.</p>
+        <table>
+          <thead><tr><th>Key</th><th>What it does</th><th>You can change</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>`</kbd></td><td>Turns your toggle speed on or off</td><td>The key, and any speed from 0.25x to 4x</td></tr>
+            <tr><td><kbd>]</kbd></td><td>Faster by 0.25</td><td>The key, and the step: 0.05, 0.1, 0.25 or 0.5</td></tr>
+            <tr><td><kbd>[</kbd></td><td>Slower by 0.25</td><td>The key, and the same step</td></tr>
+            <tr><td><kbd>&#92;</kbd></td><td>Back to 1x</td><td>The key</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="split reverse" id="settings">
+        <div>
+          <h2>Settings on one page</h2>
+          <p>Click the extension icon and everything is there: toggle speed, shortcuts, step size and what shows on the video.</p>
+          <p>Changes apply right away, in every open YouTube tab. It follows your light or dark theme.</p>
+        </div>
+        <div class="popups">
+          <img src="settings-dark.png" alt="Settings in the dark theme" width="360" height="771" loading="lazy" />
+          <img src="settings-light.png" alt="Settings in the light theme" width="360" height="771" loading="lazy" />
+        </div>
+      </section>
+
+      <section id="install" class="install">
+        <div>
+          <h2>Install it</h2>
+          <p>It isn’t in the Chrome Web Store yet, so you add it by hand. It only takes a few clicks.</p>
+          <a class="solid big" href="https://github.com/jasperdevs/speed-toggle-for-youtube/archive/refs/heads/main.zip">Download the zip</a>
+        </div>
+        <ol>
+          <li><strong>Unzip the download</strong><span>Keep the folder somewhere permanent. Your browser runs the extension from there.</span></li>
+          <li><strong>Open <code>chrome://extensions</code></strong><span>Turn on Developer mode in the top corner.</span></li>
+          <li><strong>Click Load unpacked</strong><span>Choose the <code>extension</code> folder inside the one you unzipped.</span></li>
+          <li><strong>Reload YouTube</strong><span>The toggle appears in the player. Press <kbd>`</kbd> to try it.</span></li>
+        </ol>
+      </section>
+
+      <section id="questions">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details><summary>Is it free?</summary><p>Yes, and the code is public on GitHub.</p></details>
+          <details><summary>What does it collect?</summary><p>Nothing. It makes no network requests, and your settings stay in your browser’s own sync storage.</p></details>
+          <details><summary>Which browsers work?</summary><p>Chrome 123 or later, and browsers based on it, such as Edge, Brave and Helium.</p></details>
+          <details><summary>Why is there no button in Shorts?</summary><p>Shorts and embedded videos use different players, so only the shortcuts work there. Click an embedded video first so it receives your keys.</p></details>
+          <details><summary>A key does two things. How do I fix it?</summary><p>Another extension may be using it. Open Speed Toggle’s settings, click the shortcut and press a different key.</p></details>
+        </div>
+      </section>
     </main>
-    <footer>Not affiliated with YouTube or Google. <a href="https://github.com/jasperdevs/speed-toggle-for-youtube/issues">Report a problem</a> · <a href="https://github.com/jasperdevs/speed-toggle-for-youtube#privacy">Privacy</a></footer>
+
+    <footer>
+      <span>Not affiliated with YouTube or Google. The player screenshot shows <a href="https://peach.blender.org/">Big Buck Bunny</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</span>
+      <nav aria-label="Project"><a href="https://github.com/jasperdevs/speed-toggle-for-youtube">Source code</a><a href="https://github.com/jasperdevs/speed-toggle-for-youtube/issues">Report a problem</a><a href="https://github.com/jasperdevs/speed-toggle-for-youtube#privacy">Privacy</a></nav>
+    </footer>
   </body>
 </html>
