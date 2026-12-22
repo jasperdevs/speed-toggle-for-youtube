@@ -43,6 +43,12 @@ No accounts, no tracking and no data collection. Your settings stay in your brow
 
 Not affiliated with YouTube or Google. Screenshots show Big Buck Bunny, © Blender Foundation, CC BY 3.0.
 
+## Links
+
+- Homepage: https://jasperdevs.github.io/speed-toggle-for-youtube/
+- Support: https://github.com/jasperdevs/speed-toggle-for-youtube/issues
+- Privacy policy: https://github.com/jasperdevs/speed-toggle-for-youtube#privacy
+
 ## Images
 
 | Field | File |

@@ -6,6 +6,8 @@ Press <kbd>`</kbd> to play a YouTube video at 2x. Press it again to go back to t
 
 ![The toggle in the YouTube player](store/images/screenshot-1.png)
 
+**[Try it on the homepage](https://jasperdevs.github.io/speed-toggle-for-youtube/)**
+
 ## Shortcuts
 
 | Key | Action |
@@ -48,6 +50,8 @@ npm test          # runs the extension in Chromium against a player fixture
 npm run images    # recaptures the store images from YouTube
 npm run zip       # packages the last commit to dist/speed-toggle.zip
 ```
+
+The homepage is in `docs/`, served by GitHub Pages.
 
 The text for the Chrome Web Store is in [store/listing.md](store/listing.md).
 

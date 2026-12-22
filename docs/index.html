@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speed Toggle for YouTube</title>
+    <meta name="description" content="Press ` to play YouTube at 2x. A free Chrome extension with a toggle in the player and shortcuts you can change." />
+    <meta property="og:title" content="Speed Toggle for YouTube" />
+    <meta property="og:description" content="Press ` to play YouTube at 2x. Try it on this page." />
+    <meta property="og:image" content="https://jasperdevs.github.io/speed-toggle-for-youtube/share.png" />
+    <meta property="og:url" content="https://jasperdevs.github.io/speed-toggle-for-youtube/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="scene.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="logo" href="./"><img src="icon.svg" alt="" width="28" height="28" />Speed Toggle</a>
+      <form class="search" role="search">
+        <input type="search" id="search" placeholder="Search features" aria-label="Search features" autocomplete="off" />
+        <button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M16.3 15.2 21 19.900 19.900 21l-4.700-4.700a7.500 7.500 0 1 1 1.100-1.100zM10.500 16.500a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg></button>
+      </form>
+      <a class="outline" href="https://github.com/jasperdevs/speed-toggle-for-youtube">GitHub</a>
+    </header>
+
+    <main class="watch" id="watch">
+      <div class="player" id="player" tabindex="0" role="region" aria-label="Demo player">
+        <canvas id="canvas" aria-hidden="true"></canvas>
+        <img id="poster" src="settings.png" alt="The settings popup in dark and light themes" hidden />
+        <div class="readout" id="readout" role="status"></div>
+        <div class="controls">
+          <input class="progress" id="progress" type="range" min="0" max="180" step="0.1" value="0" aria-label="Seek" />
+          <div class="bar">
+            <button class="round" id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path/></svg></button>
+            <span class="pill time" id="time">0:00 / 3:00</span>
+            <div class="pill right">
+              <button class="toggle" id="toggle" role="switch" aria-checked="false"><span class="track"><span class="knob"></span><span id="label">2x</span></span></button>
+              <button class="caret" id="caret" aria-label="Choose toggle speed" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M7 14.500l5-5 5 5z"/></svg></button>
+              <button class="ctl theater-button" id="theater" aria-label="Theater mode"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7z"/></svg></button>
+              <button class="ctl" id="fullscreen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="menu" id="menu" role="menu" aria-label="Toggle speed" hidden>
+          <div class="menu-title">Toggle speed</div>
+          <div id="speeds"></div>
+          <div class="now"><span>Now</span><button id="slower" aria-label="Slower">−</button><b id="now">1x</b><button id="faster" aria-label="Faster">+</button></div>
+        </div>
+      </div>
+
+      <div class="primary">
+        <h1 id="title"></h1>
+        <div class="owner">
+          <img src="icon.svg" alt="" width="40" height="40" />
+          <div class="who"><strong>Speed Toggle for YouTube</strong><span>Free Chrome extension</span></div>
+          <a class="solid" href="#install">Install</a>
+          <div class="actions">
+            <a class="chip" href="https://github.com/jasperdevs/speed-toggle-for-youtube"><svg viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.300 5.900.900-4.300 4.100 1 5.800L12 16.900l-5.200 2.700 1-5.800-4.300-4.100 5.900-.900z" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg>Star</a>
+            <button class="chip" id="share"><svg viewBox="0 0 24 24"><path d="M14 5.400 20.600 12 14 18.600V15h-1c-3.900 0-6.800 1.100-9.100 3.400C5.200 13.100 8.600 10 13.100 9.300L14 9.200zM13 3v5.300C6.500 9.300 2.700 13.900 1.700 21c2.700-3.500 6.200-5 11.300-5v5l9-9z"/></svg><span>Share</span></button>
+          </div>
+        </div>
+        <section class="description" id="description" aria-live="polite"></section>
+
+        <section class="comments">
+          <h2>Questions</h2>
+          <article><span class="avatar" style="background:#065fd4">A</span><div><h3>Does it speed up ads?</h3><p>No. Ads play as normal, and your speed comes back when the video starts.</p></div></article>
+          <article><span class="avatar" style="background:#107516">S</span><div><h3>Does it work in Shorts?</h3><p>The shortcuts do, in Shorts and in embedded videos. The toggle button shows only in the main YouTube player.</p></div></article>
+          <article><span class="avatar" style="background:#8f3fb5">O</span><div><h3>What if I use another speed extension?</h3><p>The toggle follows any speed change and doesn't undo it. If both use the same key, change one of them.</p></div></article>
+          <article><span class="avatar" style="background:#b3401f">P</span><div><h3>What does it collect?</h3><p>Nothing. It makes no network requests, and your settings stay in your browser's own storage.</p></div></article>
+        </section>
+      </div>
+
+      <aside class="related" aria-label="Features">
+        <div class="chips" id="chips"></div>
+        <div id="list"></div>
+        <p id="empty" hidden>No features match that search.</p>
+      </aside>
+    </main>
+    <footer>Not affiliated with YouTube or Google. <a href="https://github.com/jasperdevs/speed-toggle-for-youtube/issues">Report a problem</a> · <a href="https://github.com/jasperdevs/speed-toggle-for-youtube#privacy">Privacy</a></footer>
+  </body>
+</html>
