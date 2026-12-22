@@ -48,6 +48,7 @@ npm install
 npx playwright install chromium
 npm test          # runs the extension in Chromium against a player fixture
 npm run images    # recaptures the store images from YouTube
+npm run site      # updates file versions after editing docs/
 npm run zip       # packages the last commit to dist/speed-toggle.zip
 ```
 
